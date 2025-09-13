@@ -1,0 +1,14 @@
+{
+  "name": "ai-bubble-extension",
+  "version": "0.1.0",
+  "private": true,
+  "devDependencies": {
+    "@types/chrome": "^0.0.268",
+    "esbuild": "^0.23.1",
+    "typescript": "^5.9.2"
+  },
+  "scripts": {
+    "build": "esbuild src/contentScript.ts --bundle --format=iife --outfile=src/contentScript.js && esbuild src/background.ts --bundle --format=iife --outfile=src/background.js",
+    "watch": "esbuild src/contentScript.ts --bundle --format=iife --outfile=src/contentScript.js --watch=forever & esbuild src/background.ts --bundle --format=iife --outfile=src/background.js --watch=forever"
+  }
+}
